@@ -92,6 +92,12 @@
   .repo { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
   .here { font-size: 11px; font-weight: 600; color: var(--accent2); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-left: auto; }
 
+  .shot { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; border-radius:10px; border:1px solid var(--line); background:var(--bg2); }
+  .shot.bottom { object-position:center 85%; }
+  .feature-shots { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-top:16px; align-items:start; }
+  .feature-shots img { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
+  .feature-shots a { display:block; }
+  @media (max-width: 600px) { .feature-shots { grid-template-columns:1fr; } }
   footer { margin: 64px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
   footer a { color: var(--muted); }
   footer a:hover { color: var(--text); }
@@ -124,6 +130,10 @@
     </div>
     <span class="btn">View repo →</span>
   </a>
+  <div class="feature-shots">
+    <a href="https://github.com/flesheatingbug/harbour"><img src="screenshots/harbour.webp" alt="Harbour main window" loading="lazy"></a>
+    <a href="https://github.com/flesheatingbug/harbour"><img src="screenshots/harbour-settings.webp" alt="Harbour settings: themes and accent colours" loading="lazy"></a>
+  </div>
 
   <h2>Theme</h2>
   <div class="grid">
@@ -146,6 +156,7 @@
         <div><h3>Eleven Menu</h3><span class="tag">Plasma 6 widget</span></div>
       </div>
       <p>A customisable, resizable Windows 11-style start menu.</p>
+      <img class="shot" src="screenshots/elevenmenu.webp" alt="Eleven Menu start menu" loading="lazy">
       <span class="repo">flesheatingbug/elevenmenu</span>
     </a>
 
@@ -155,6 +166,7 @@
         <div><h3>Eleven Quick Settings</h3><span class="tag">Plasma 6 widget</span></div>
       </div>
       <p>Toggle tiles, brightness and volume sliders, app shortcuts and a system tray with an overflow arrow.</p>
+      <img class="shot" src="screenshots/elevenquick.webp" alt="Eleven Quick Settings popup and system tray" loading="lazy">
       <span class="repo">flesheatingbug/elevenquick</span>
     </a>
 
@@ -164,6 +176,7 @@
         <div><h3>Eleven Snap</h3><span class="tag">KWin script</span></div>
       </div>
       <p>Windows 11-style Snap Layouts and Snap Assist: drag to an edge, pick a layout, fill the rest.</p>
+      <img class="shot" src="screenshots/elevensnap.webp" alt="Eleven Snap: Snap Assist offering other windows" loading="lazy">
       <span class="repo">flesheatingbug/elevensnap</span>
     </a>
 
@@ -173,6 +186,7 @@
         <div><h3>Panel Opacity</h3><span class="tag">Plasma 6 widget</span></div>
       </div>
       <p>Set your panel anywhere from fully transparent to fully opaque, with blur turned off.</p>
+      <img class="shot bottom" src="screenshots/panelopacity.webp" alt="Panel Opacity popup over a 30% opacity panel" loading="lazy">
       <span class="repo">flesheatingbug/kdepanelopacity</span>
     </a>
   </div>
