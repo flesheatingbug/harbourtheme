@@ -90,7 +90,7 @@
   .tag { font-size: 12px; color: var(--muted); }
   .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
   .repo { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
-  .here { font-size: 11px; font-weight: 600; color: var(--accent2); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-left: auto; }
+  .here { font-size: 11px; font-weight: 600; color: var(--accent2); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-left: auto; white-space: nowrap; align-self: flex-start; }
 
   .shot { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; border-radius:10px; border:1px solid var(--line); background:var(--bg2); }
   .shot.bottom { object-position:center 85%; }
@@ -135,7 +135,7 @@
     <a href="https://github.com/flesheatingbug/harbour"><img src="screenshots/harbour-settings.webp" alt="Harbour settings: themes and accent colours" loading="lazy"></a>
   </div>
 
-  <h2>Theme</h2>
+  <h2>Theme &amp; taskbar</h2>
   <div class="grid">
     <a class="card" href="https://github.com/flesheatingbug/harbourtheme">
       <div class="card-top">
@@ -145,6 +145,15 @@
       </div>
       <p>The Plasma style, window decoration and icon set that match Harbour across the whole desktop.</p>
       <span class="repo">flesheatingbug/harbourtheme</span>
+    </a>
+
+    <a class="card" href="https://github.com/flesheatingbug/harbourtasks">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="14" width="19" height="7" rx="1.5"/><rect x="6" y="15.5" width="3" height="3" rx=".6"/><rect x="10.5" y="15.5" width="3" height="3" rx=".6"/><rect x="15" y="15.5" width="3" height="3" rx=".6"/><path d="M6.5 20h2M11 20h2"/></svg></div>
+        <div><h3>Harbour Tasks</h3><span class="tag">Plasma 6 widget</span></div>
+      </div>
+      <p>An icons-only task manager with transparent backgrounds and a thin line under running apps.</p>
+      <span class="repo">flesheatingbug/harbourtasks</span>
     </a>
   </div>
 

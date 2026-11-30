@@ -12,6 +12,7 @@ A matching KDE Plasma 6 desktop for **CachyOS**, built around the [Harbour](http
 |---|---|---|
 | [**Harbour**](https://github.com/flesheatingbug/harbour) | Dolphin-style file manager that the whole theme is built to match. | App |
 | [**Harbour Theme**](https://github.com/flesheatingbug/harbourtheme) | Plasma style, window decoration and icon set to match Harbour (this repo). | Theme |
+| [**Harbour Tasks**](https://github.com/flesheatingbug/harbourtasks) | Icons-only task manager with transparent backgrounds and a thin line under running apps. | Plasma 6 widget |
 | [**Eleven Menu**](https://github.com/flesheatingbug/elevenmenu) | Customisable, resizable Windows 11-style start menu. | Plasma 6 widget |
 | [**Eleven Quick Settings**](https://github.com/flesheatingbug/elevenquick) | Quick settings panel with toggle tiles, sliders, app shortcuts and a system tray with an overflow arrow. | Plasma 6 widget |
 | [**Eleven Snap**](https://github.com/flesheatingbug/elevensnap) | Windows 11-style Snap Layouts and Snap Assist. | KWin script |
