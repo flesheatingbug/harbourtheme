@@ -1,0 +1,61 @@
+/* ---------- additions shared by the Harbour desktop sites ---------- */
+.code code, .note code { font-family: var(--mono); font-size: 13px; color: var(--sub); }
+.note a, .section-lead a { color: var(--accent2); }
+.note a:hover, .section-lead a:hover { text-decoration: underline; }
+
+/* single wide screenshot when there's no gallery */
+.wide { max-width: 1000px; margin: 0 auto; }
+.wide img { cursor: zoom-in; }
+.wide + .wide { margin-top: 26px; }
+.wide .shot { background: #0a0b0e; }
+.caption { text-align: center; color: var(--dim); font-size: 14.5px; margin: 14px auto 0; max-width: 700px; }
+
+/* settings / info table */
+.table { max-width: 900px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.row { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 16px 22px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row b { color: var(--text); font-weight: 600; }
+.row span { color: var(--sub); font-size: 15.5px; }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* "part of the Harbour desktop" strip */
+.family { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.fam {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line); transition: background .2s, border-color .2s, transform .2s;
+}
+.fam:hover { background: var(--card-hover); border-color: rgba(255,255,255,.14); transform: translateY(-2px); }
+.fam .ico { width: 38px; height: 38px; border-radius: 11px; margin: 0; flex: none; }
+.fam .ico svg { width: 20px; height: 20px; }
+.fam b { display: block; font-size: 15px; }
+.fam small { display: block; color: var(--dim); font-size: 13px; line-height: 1.35; }
+.fam.here { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); pointer-events: none; }
+
+/* hub: project cards with a screenshot */
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.proj { display: flex; flex-direction: column; padding: 0; }
+.proj .pimg { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--line); background: #0a0b0e; }
+.proj .pimg img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s ease; }
+.proj:hover .pimg img { transform: scale(1.035); }
+.proj .pbody { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.proj .ptop { display: flex; align-items: center; gap: 12px; }
+.proj .ptop .ico { margin: 0; width: 40px; height: 40px; border-radius: 12px; }
+.proj .ptop .ico svg { width: 21px; height: 21px; }
+.proj .ptop small { display: block; color: var(--dim); font-size: 13px; }
+.proj h3 { margin: 0; }
+.proj p { flex: 1; }
+.plinks { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.plinks a { font-size: 14px; padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--sub); transition: all .2s; }
+.plinks a:hover { color: var(--text); background: var(--card-hover); }
+.plinks a.go { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--text); }
+.plinks a.go:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.proj.soon .pimg { display: grid; place-items: center; color: var(--dim); font-size: 15px;
+  background: radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--accent) 12%, #0d0f13), #08090b 75%); }
+.badge { font-size: 12px; font-weight: 600; color: var(--accent2); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; padding: 2px 9px; margin-left: auto; white-space: nowrap; align-self: flex-start; }
+.window.contain { max-width: 620px; margin: 0 auto; }
+.proj.featured { grid-column: 1 / -1; flex-direction: row; }
+.proj.featured .pimg { flex: 0 0 58%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); max-height: 380px; }
+.proj.featured .pbody { justify-content: center; padding: 34px; }
+.proj.featured h3 { font-size: 26px; }
+@media (max-width: 820px) { .proj.featured { flex-direction: column; } .proj.featured .pimg { flex: none; aspect-ratio: 16/10; border-right: 0; border-bottom: 1px solid var(--line); } }
+.gframe img { max-height: calc(min(74vh, 780px) - 44px); }
