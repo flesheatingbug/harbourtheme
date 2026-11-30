@@ -59,3 +59,17 @@
 .proj.featured h3 { font-size: 26px; }
 @media (max-width: 820px) { .proj.featured { flex-direction: column; } .proj.featured .pimg { flex: none; aspect-ratio: 16/10; border-right: 0; border-bottom: 1px solid var(--line); } }
 .gframe img { max-height: calc(min(74vh, 780px) - 44px); }
+
+/* account home page */
+.feat { padding: 80px 0 10px; }
+.feat .split { gap: 64px; }
+.feat .kind { display: inline-flex; align-items: center; gap: 10px; color: var(--sub); font-size: 14px; margin-bottom: 6px; }
+.feat .kind img { width: 34px; height: 34px; border-radius: 9px; }
+.feat .cta { justify-content: flex-start; margin-top: 28px; }
+.feat .btn { padding: 12px 20px; font-size: 15px; }
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+.mini .card { display: flex; gap: 18px; align-items: flex-start; }
+.mini .card img { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+.mini .card small { color: var(--dim); font-size: 13px; display: block; margin-bottom: 6px; }
+.mini .plinks { margin-top: 14px; }
+.window.mosaic { background: #0a0b0e; }

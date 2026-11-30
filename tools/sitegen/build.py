@@ -12,7 +12,7 @@ import argparse, html, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from projects import PROJECTS, HUB, FAMILY  # noqa: E402
+from projects import PROJECTS, HUB, FAMILY, PROFILE  # noqa: E402
 
 CSS = open(os.path.join(HERE, "base.css")).read() + open(os.path.join(HERE, "extra.css")).read()
 JS = open(os.path.join(HERE, "site.js")).read()
@@ -377,6 +377,126 @@ def hub_page(h):
     return "".join(out)
 
 
+def family_cards(img_prefix="", this_repo=None):
+    cards = []
+    for f in FAMILY:
+        site = f'https://flesheatingbug.github.io/{f["repo"]}/'
+        if f.get("shot"):
+            src = img_prefix + f["shot"].split("/")[-1] if img_prefix else f["shot"]
+            img = f'<div class="pimg"><img src="{src}" alt="{f["name"]}" loading="lazy"></div>'
+            cls = "card proj reveal" + (" featured" if f["repo"] == "harbour" else "")
+        else:
+            img = '<div class="pimg">Screenshots coming soon</div>'
+            cls = "card proj soon reveal"
+        badge = '<span class="badge">This repo</span>' if f["repo"] == this_repo else ""
+        site_link = "" if f["repo"] == this_repo else f'<a class="go" href="{site}">Website</a>'
+        cards.append(f"""      <div class="{cls}">
+        {img}
+        <div class="pbody">
+          <div class="ptop">{ico(f["glyph"])}<div><h3>{f["name"]}</h3><small>{f["kind"]}</small></div>{badge}</div>
+          <p>{f["blurb"]}</p>
+          <div class="plinks">{site_link}<a href="{GH}/{f['repo']}">GitHub</a><a href="{GH}/{f['repo']}/releases">Releases</a></div>
+        </div>
+      </div>""")
+    return "\n".join(cards)
+
+
+def profile_page(pr):
+    n_public = len(pr["featured"]) + len(pr["more"]) + len(FAMILY)
+    links = [("featured", "Apps"), ("harbour", "Harbour desktop"), ("more", "More")]
+    out = [head("flesheatingbug — free, open-source apps, widgets and tools",
+                "Turbo Button, mbrowser, Accounts, the Harbour desktop for KDE Plasma and more. All free and open source.",
+                "https://flesheatingbug.github.io/img/mosaic.webp", "img/icon-harbour.png"),
+           nav("flesheatingbug", "img/icon-harbour.png", links, "").replace(f'href="{GH}/"', f'href="{GH}"')]
+    out.append(f"""
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span><b>{n_public} projects</b> · free &amp; open source</div>
+    <h1>Software for the<br><span class="grad">way I actually work.</span></h1>
+    <p class="lead">Repair tools, a private browser, a self-hosted finance tracker and a whole matching desktop for KDE Plasma. Built in the open, free for anyone to use.</p>
+    <div class="cta">
+      <a class="btn primary" href="#featured">Explore the projects</a>
+      <a class="btn ghost" href="{GH}">{GITHUB_SVG} GitHub profile</a>
+    </div>
+    <p class="small">Linux · Windows · Android · self-hosted</p>
+  </div>
+  <div class="stage"><div class="window mosaic" id="hero-window"><img src="img/mosaic.webp" alt="Harbour, Turbo Button, Accounts, mbrowser and Eleven Quick Settings"></div></div>
+</header>
+
+<section id="featured" style="padding-bottom:0">
+  <div class="wrap">
+{section_head("Apps", "Big projects, small footprint.", "Each one runs on hardware you already own, and keeps your data where you put it.")}
+  </div>
+</section>
+""")
+    for i, f in enumerate(pr["featured"]):
+        ticks = "\n".join(f"        <li>{t}</li>" for t in f["ticks"])
+        out.append(f"""
+<section class="feat">
+  <div class="wrap split{' rev' if i % 2 else ''}">
+    <div class="shot reveal"><img src="{f['img']}" alt="{f['name']}" loading="lazy"></div>
+    <div class="reveal">
+      <div class="kind"><img src="{f['icon']}" alt="">{f['name']} · {f['kind']}</div>
+      <h2>{f['h2']}</h2>
+      <p class="section-lead">{f['lead']}</p>
+      <ul class="ticks">
+{ticks}
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="{f['site']}">Visit the website</a>
+        <a class="btn ghost" href="{GH}/{f['repo']}">{GITHUB_SVG} GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+""")
+    out.append(f"""
+<section id="harbour">
+  <div class="wrap">
+{section_head("The Harbour desktop", "One desktop, beautifully matched.", 'A file manager, a matching Plasma theme and a set of widgets that look and work together on KDE Plasma 6. <a href="https://flesheatingbug.github.io/harbourtheme/">See the whole set →</a>')}
+    <div class="projects">
+{family_cards("img/")}
+    </div>
+  </div>
+</section>
+""")
+    minis = []
+    for m in pr["more"]:
+        minis.append(f"""      <div class="card reveal"><img src="{m['icon']}" alt=""><div><h3>{m['name']}</h3><small>{m['kind']}</small><p>{m['blurb']}</p>
+        <div class="plinks"><a class="go" href="{GH}/{m['repo']}">GitHub</a><a href="{GH}/{m['repo']}/releases">Releases</a></div></div></div>""")
+    out.append(f"""
+<section id="more">
+  <div class="wrap">
+{section_head("More", "And a few more.", "Smaller tools that solve one job well.")}
+    <div class="mini">
+{chr(10).join(minis)}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final reveal">
+    <h2>Everything's on GitHub.</h2>
+    <p class="section-lead" style="margin:0 auto 30px">Source, releases and issues for every project. Free and open source.</p>
+    <div class="cta">
+      <a class="btn primary" href="{GH}?tab=repositories">{GITHUB_SVG} All repositories</a>
+      <a class="btn ghost" href="#top">Back to top</a>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<footer>
+  <div class="wrap">
+    flesheatingbug · <a href="{GH}">github.com/flesheatingbug</a>
+  </div>
+</footer>
+""")
+    out.append(script({"repo": "", "gallery": [], "releases": False}))
+    return "".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.path.abspath(os.path.join(HERE, "..", "..", "..")))
@@ -400,6 +520,11 @@ def main():
         hub = os.path.join(a.root, "harbourtheme", "index.html")
         open(hub, "w").write(hub_page(HUB))
         print("wrote", hub)
+    prof = os.path.join(a.root, "flesheatingbug.github.io")
+    if os.path.isdir(prof) and (not a.only or "flesheatingbug.github.io" in a.only):
+        open(os.path.join(prof, "index.html"), "w").write(profile_page(PROFILE))
+        open(os.path.join(prof, ".nojekyll"), "w").close()
+        print("wrote", os.path.join(prof, "index.html"))
 
 
 if __name__ == "__main__":

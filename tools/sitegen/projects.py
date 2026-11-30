@@ -300,3 +300,34 @@ HUB = {
         ]},
     "final": "Give your desktop a better harbour.",
 }
+
+# ------------------------------------------------------------------------------------------------
+# flesheatingbug.github.io — the account home page. Image paths are relative to that repo.
+PROFILE = {
+    "featured": [
+        {"name": "Turbo Button", "kind": "PC repair · Windows · Linux · Android", "icon": "img/icon-turbobutton.png", "img": "img/turbobutton.webp",
+         "h2": "Press the button.<br>Fix the PC.", "repo": "Turbo-Button", "site": "https://turbo-button.flesheatingbug.ovh/",
+         "lead": "A portable repair agent for computer technicians. Run it from a USB stick on the customer's PC, scan the QR code with your phone, and work through the scan, the plan and the fixes, with an AI or without one.",
+         "ticks": ["<b>Nothing to install</b> on the customer's PC, and it cleans up after itself.",
+                   "<b>You approve every change</b> from the phone app.",
+                   "<b>Bring your own AI</b>: Claude, ChatGPT, Gemini, Ollama, or none at all."]},
+        {"name": "mbrowser", "kind": "Browser · Linux · Windows · Android", "icon": "img/icon-mbrowser.png", "img": "img/mbrowser.webp",
+         "h2": "Browse your way.<br>Your data. Your server.", "repo": "mbrowser", "site": "https://mbrowser.flesheatingbug.ovh/",
+         "lead": "A fast, private browser that syncs bookmarks, speed dials, history, open tabs, passwords and settings to a small Docker server you host yourself.",
+         "ticks": ["<b>One browser, three platforms</b>, kept in step.",
+                   "<b>Speed dials</b> with folders, pages and wallpapers.",
+                   "<b>Built-in privacy</b>: ad and tracker blocking, an encrypted password vault, no telemetry."]},
+        {"name": "Accounts", "kind": "Self-hosted · Docker · web app", "icon": "img/icon-accounts.svg", "img": "img/accounts.webp",
+         "h2": "Your money.<br>Your server.", "repo": "accounts", "site": "https://flesheatingbug.github.io/accounts/",
+         "lead": "A self-hosted personal finance tracker that replaces a yearly spreadsheet with a modern web app. One Docker container and a SQLite database: no cloud, no external services.",
+         "ticks": ["<b>Overview, monthly and yearly analysis</b>, recurring bills and budgets.",
+                   "<b>Ask AI</b> about your spending, with a local model or the chatbot you already use.",
+                   "<b>Optional password and 2FA</b>, light and dark themes, and it works on phones."]},
+    ],
+    "more": [
+        {"name": "XC Organiser", "kind": "Windows app", "icon": "img/icon-xcorganiser.png", "repo": "xcorganiser",
+         "blurb": "Runs cross-country and road-race athletics meets: entries, checks, results and team scoring, without Excel. Works offline and syncs between computers through OneDrive."},
+        {"name": "OFMB", "kind": "Browser extension", "icon": "img/icon-ofmb.png", "repo": "ofmb",
+         "blurb": "A tiny Chromium extension that hides or rewrites headlines led by one particular name. No tracking, no network requests."},
+    ],
+}
