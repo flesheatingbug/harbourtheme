@@ -232,7 +232,24 @@ def script(cfg):
     return "\n<script>\nconst SITE = " + json.dumps(cfg, ensure_ascii=False) + ";\n" + JS + "</script>\n</body>\n</html>\n"
 
 
-def project_page(p):
+def prefixed(p, pre):
+    """Copy of a project with its asset paths pointing into `pre` (for the repo-root copy of the site)."""
+    if not pre:
+        return p
+    import copy
+    q = copy.deepcopy(p)
+    for k in ("icon", "hero"):
+        q[k] = pre + q[k]
+    if q.get("gallery"):
+        q["gallery"]["shots"] = [[t, pre + i, c] for t, i, c in q["gallery"]["shots"]]
+    for sp in q.get("splits", []):
+        sp["img"] = pre + sp["img"]
+    return q
+
+
+def project_page(p, pre=""):
+    og = f"https://raw.githubusercontent.com/flesheatingbug/{p['repo']}/main/docs/{p['hero']}"
+    p = prefixed(p, pre)
     links = []
     if p.get("gallery"):
         links.append(("screenshots", "Screenshots"))
@@ -244,7 +261,7 @@ def project_page(p):
         links.append((p["table"]["id"], p["table"]["nav"]))
     links.append(("install", "Install"))
 
-    out = [head(p["title"], p["desc"], f"https://flesheatingbug.github.io/{p['repo']}/{p['hero']}", p["icon"]),
+    out = [head(p["title"], p["desc"], og, p["icon"]),
            nav(p["name"], p["icon"], links, p["repo"])]
     out.append(f"""
 <header class="hero" id="top">
@@ -374,7 +391,11 @@ def main():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(project_page(p))
         open(os.path.join(d, ".nojekyll"), "w").close()
-        print("wrote", os.path.join(d, "index.html"))
+        # Same site at the repo root, so it works whether Pages serves "/" or "/docs".
+        rootdir = os.path.join(a.root, p["repo"])
+        open(os.path.join(rootdir, "index.html"), "w").write(project_page(p, "docs/"))
+        open(os.path.join(rootdir, ".nojekyll"), "w").close()
+        print("wrote", os.path.join(d, "index.html"), "and", os.path.join(rootdir, "index.html"))
     if not a.only or "harbourtheme" in a.only:
         hub = os.path.join(a.root, "harbourtheme", "index.html")
         open(hub, "w").write(hub_page(HUB))
