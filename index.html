@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour — a matching KDE Plasma desktop</title>
+<meta name="description" content="Harbour file manager, Harbour Theme and the Eleven widgets: a matching KDE Plasma 6 desktop for CachyOS.">
+<style>
+  :root {
+    --bg: #0f141b;
+    --bg2: #151c26;
+    --card: #1a2230;
+    --card-hover: #202a3b;
+    --line: #2a3546;
+    --text: #e6ebf2;
+    --muted: #93a0b4;
+    --accent: #4aa3ff;
+    --accent2: #2fd1c5;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f3f6fa; --bg2: #e9eef5; --card: #ffffff; --card-hover: #f7f9fc;
+      --line: #d8e0ea; --text: #17202c; --muted: #5b687a; --accent: #1f7ae0; --accent2: #0d9c92;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Inter", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 40px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px;
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent2); }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.08; margin: 20px 0 14px; letter-spacing: -0.02em; }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); background: var(--card);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: color-mix(in srgb, var(--accent) 85%, #000); }
+
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 48px 0 16px; font-weight: 600; }
+
+  .feature {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    padding: 28px; border-radius: 16px; text-decoration: none;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card));
+    border: 1px solid var(--line); transition: border-color .15s, transform .15s;
+  }
+  .feature:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .feature h3 { margin: 6px 0 6px; font-size: 24px; }
+  .feature p { margin: 0; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px; text-decoration: none;
+    padding: 22px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); }
+  .card-top { display: flex; align-items: center; gap: 12px; }
+  .icon {
+    width: 40px; height: 40px; border-radius: 10px; flex: none;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);
+  }
+  .icon svg { width: 22px; height: 22px; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .tag { font-size: 12px; color: var(--muted); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .repo { font-family: ui-monospace, "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+  .here { font-size: 11px; font-weight: 600; color: var(--accent2); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; margin-left: auto; }
+
+  footer { margin: 64px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    header { padding-top: 48px; }
+    .feature { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge"><span class="dot"></span>KDE Plasma 6 · CachyOS</span>
+    <h1>The <span>Harbour</span> desktop</h1>
+    <p class="lede">A file manager, a matching Plasma theme and a set of Windows 11-style widgets, all designed to look and work together on KDE Plasma.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/flesheatingbug/harbour">Get Harbour</a>
+      <a class="btn" href="https://github.com/flesheatingbug/harbourtheme">Theme on GitHub</a>
+    </div>
+  </header>
+
+  <h2>Start here</h2>
+  <a class="feature" href="https://github.com/flesheatingbug/harbour">
+    <div>
+      <span class="tag">App · File manager</span>
+      <h3>Harbour</h3>
+      <p>A Dolphin-style file manager for KDE, with in-app updates from GitHub releases. Everything else on this page is built to match it.</p>
+    </div>
+    <span class="btn">View repo →</span>
+  </a>
+
+  <h2>Theme</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/flesheatingbug/harbourtheme">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.7 0 2-1.3 1.3-2.4-.7-1.2 0-2.6 1.4-2.6H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></svg></div>
+        <div><h3>Harbour Theme</h3><span class="tag">Plasma style · Window decoration · Icons</span></div>
+        <span class="here">This repo</span>
+      </div>
+      <p>The Plasma style, window decoration and icon set that match Harbour across the whole desktop.</p>
+      <span class="repo">flesheatingbug/harbourtheme</span>
+    </a>
+  </div>
+
+  <h2>Widgets &amp; scripts</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/flesheatingbug/elevenmenu">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+        <div><h3>Eleven Menu</h3><span class="tag">Plasma 6 widget</span></div>
+      </div>
+      <p>A customisable, resizable Windows 11-style start menu.</p>
+      <span class="repo">flesheatingbug/elevenmenu</span>
+    </a>
+
+    <a class="card" href="https://github.com/flesheatingbug/elevenquick">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
+        <div><h3>Eleven Quick Settings</h3><span class="tag">Plasma 6 widget</span></div>
+      </div>
+      <p>Toggle tiles, brightness and volume sliders, app shortcuts and a system tray with an overflow arrow.</p>
+      <span class="repo">flesheatingbug/elevenquick</span>
+    </a>
+
+    <a class="card" href="https://github.com/flesheatingbug/elevensnap">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M12 12h9"/></svg></div>
+        <div><h3>Eleven Snap</h3><span class="tag">KWin script</span></div>
+      </div>
+      <p>Windows 11-style Snap Layouts and Snap Assist: drag to an edge, pick a layout, fill the rest.</p>
+      <span class="repo">flesheatingbug/elevensnap</span>
+    </a>
+
+    <a class="card" href="https://github.com/flesheatingbug/kdepanelopacity">
+      <div class="card-top">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M6 11h12" opacity=".6"/><path d="M8 7h8" opacity=".3"/></svg></div>
+        <div><h3>Panel Opacity</h3><span class="tag">Plasma 6 widget</span></div>
+      </div>
+      <p>Set your panel anywhere from fully transparent to fully opaque, with blur turned off.</p>
+      <span class="repo">flesheatingbug/kdepanelopacity</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>Made for KDE Plasma 6 on CachyOS. Each project has its own install guide and releases.</span>
+    <a href="https://github.com/flesheatingbug">github.com/flesheatingbug</a>
+  </footer>
+
+</div>
+</body>
+</html>
